@@ -11,10 +11,23 @@ embed: sketch/index.html
 source: sketch/sketch.js
 alt: Birds in flight at sunset, a frame from the video used in the sketch
 summary: Load and manipulate video frames in p5.js.
+downloads:
+  - Sketch code (JS) | sketch/sketch.js
+  - Preview image (PNG) | media/project-13-preview.png
 ---
 Load and manipulate video frames in p5.js.
 
+# Brief
+
+Use moving-image frames as material for a drawing tool. See Color Story in the course checklist for related media work.
+
+# Process
+
+Drag over the playing video. The sketch stamps the current video image at a size set by pointer movement and includes a bundled clip.
+
 Click inside the sketch to interact with it. The full source is in the repository under `content/projects/project-13/sketch/`, and the original lives in the [p5.js web editor](https://editor.p5js.org/lborisso/sketches/ziR5fZruK).
+
+# Source
 
 ```javascript
 let fileName = "assets/birds.mp4";

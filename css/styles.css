@@ -666,6 +666,43 @@ main {
   text-decoration-color: var(--text);
 }
 
+.project-feature__body h2,
+.project-feature__downloads h2,
+.template-guide h2 {
+  margin: 0 0 0.7rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.project-feature__body h2:not(:first-child) {
+  margin-top: 1.75rem;
+}
+
+.project-feature__downloads {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-feature__downloads ul,
+.template-guide ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-feature__downloads a,
+.template-guide a {
+  color: var(--text);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .code-block {
   position: relative;
   min-width: 0;
@@ -894,6 +931,25 @@ main {
   color: var(--copy);
   font-size: 0.9rem;
   line-height: 1.65;
+}
+
+.template-guide {
+  align-self: start;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--copy);
+}
+
+.template-guide ol {
+  margin: 0 0 1.15rem;
+  padding-left: 1.3rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.template-guide ol li + li {
+  margin-top: 0.45rem;
 }
 
 .about-page__contact {

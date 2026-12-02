@@ -14,6 +14,7 @@
   const featureMeta = document.querySelector("#feature-meta");
   const featureDescription = document.querySelector("#feature-description");
   const featureBody = document.querySelector("#feature-body");
+  const featureDownloads = document.querySelector("#feature-downloads");
   const featureGallery = document.querySelector("#feature-gallery");
   const featureMedium = document.querySelector("#feature-medium");
   const featureYear = document.querySelector("#feature-year");
@@ -39,6 +40,7 @@
     !featureMeta ||
     !featureDescription ||
     !featureBody ||
+    !featureDownloads ||
     !featureGallery ||
     !featureMedium ||
     !featureYear ||
@@ -48,6 +50,7 @@
     return;
   }
 
+  const portfolioTitle = document.title;
   let projects = [];
   let thumbnails = [];
   let activeIndex = 0;
@@ -190,6 +193,7 @@
       bodyDirectory: bodyDirectory || projectDirectory,
       embed: fields.embed ? new URL(fields.embed, projectDirectory).href : "",
       preview: fields.preview ? new URL(fields.preview, projectDirectory).href : media[0],
+      downloads: asArray(fields.downloads),
       media,
     };
   };
@@ -238,8 +242,8 @@
 
   const clampThumbnailScroll = () => setThumbnailScroll(thumbnailViewport.scrollLeft);
 
-  const updateDocumentTitle = (title = "Portfolio") => {
-    document.title = title === "Portfolio" ? "Portfolio — Digital Artist" : `${title} — Portfolio`;
+  const updateDocumentTitle = (title) => {
+    document.title = title ? `${title} — ${portfolioTitle}` : portfolioTitle;
   };
 
   const resolveUrl = (source, baseUrl) => {
@@ -454,6 +458,33 @@
     featureMedia.append(launch);
   };
 
+  const renderDownloads = (project) => {
+    const list = featureDownloads.querySelector("ul");
+    list.replaceChildren();
+
+    for (const entry of project.downloads) {
+      const separator = entry.indexOf(" | ");
+      const path = separator < 0 ? entry : entry.slice(separator + 3);
+      let url;
+      try {
+        url = new URL(path, project.directory);
+      } catch {
+        continue;
+      }
+      if (!["http:", "https:"].includes(url.protocol)) continue;
+
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.textContent = separator < 0 ? path.split("/").pop() : entry.slice(0, separator);
+      if (url.origin === location.origin) link.download = "";
+      item.append(link);
+      list.append(item);
+    }
+
+    featureDownloads.hidden = !list.childElementCount;
+  };
+
   const renderGallery = (project) => {
     featureGallery.replaceChildren();
     project.media.slice(1).forEach((source, mediaIndex) => {
@@ -494,8 +525,10 @@
     featureSeries.textContent = project.series;
     renderMarkdown(bodyWithoutSummary(project), featureBody, project.bodyDirectory);
     renderMath(featureBody);
+    renderDownloads(project);
     renderGallery(project);
     updateDocumentTitle(project.title);
+    if (main.dataset.view === "detail") window.history.replaceState(null, "", `#project-detail/${encodeURIComponent(project.slug)}`);
 
     window.setTimeout(() => featureMedia.classList.remove("is-changing"), 120);
 
@@ -603,7 +636,6 @@
     detailSection.hidden = false;
     aboutSection.hidden = true;
     renderProject(index);
-    window.history.replaceState(null, "", "#project-detail");
     scrollToTop();
     thumbnails[activeIndex]?.focus({ preventScroll: true });
   };
@@ -650,11 +682,23 @@
     grid.append(...projects.map(createGridCard));
     renderProject(0, { center: false });
 
-    const initialHash = window.location.hash;
-    if (initialHash === "#project-detail") showDetail(0);
-    else if (initialHash === "#about") showAbout();
-    else showGrid();
+    showLocation();
   };
+
+  const showLocation = () => {
+    if (!projects.length) return;
+    const hash = window.location.hash;
+    if (hash === "#about") {
+      showAbout();
+    } else if (hash === "#project-detail" || hash.startsWith("#project-detail/")) {
+      const index = projects.findIndex(({ slug }) => `#project-detail/${encodeURIComponent(slug)}` === hash);
+      showDetail(Math.max(0, index));
+    } else {
+      showGrid();
+    }
+  };
+
+  window.addEventListener("hashchange", showLocation);
 
   thumbnailViewport.addEventListener("scroll", clampThumbnailScroll, { passive: true });
   window.addEventListener("resize", clampThumbnailScroll);

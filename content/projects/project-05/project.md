@@ -11,10 +11,23 @@ embed: sketch/index.html
 source: sketch/sketch.js
 alt: Screenshot of the pollock splat simulation p5.js sketch
 summary: Gesture-driven paint splatters in the spirit of Jackson Pollock.
+downloads:
+  - Sketch code (JS) | sketch/sketch.js
+  - Preview image (PNG) | media/project-05-preview.png
 ---
 Gesture-driven paint splatters in the spirit of Jackson Pollock.
 
+# Brief
+
+Use pointer gestures to compose a splatter painting. See Drawing Machine in the course checklist.
+
+# Process
+
+Sweep across the canvas to build marks. The sketch samples the gesture, joins points with smooth curves, and layers randomized paint splats along the path.
+
 Click inside the sketch to interact with it. The full source is in the repository under `content/projects/project-05/sketch/`, and the original lives in the [p5.js web editor](https://editor.p5js.org/lborisso/sketches/O9o2odalb).
+
+# Source
 
 ```javascript
 // Smooth Pollock Gesture Demo — p5.js 2+

@@ -11,10 +11,23 @@ embed: sketch/index.html
 source: sketch/sketch.js
 alt: Screenshot of the random image sampling p5.js sketch
 summary: Random samples from a reference image rebuild it as a field of dots.
+downloads:
+  - Sketch code (JS) | sketch/sketch.js
+  - Preview image (PNG) | media/project-08-preview.png
 ---
 Random samples from a reference image rebuild it as a field of dots.
 
+# Brief
+
+Reinterpret an image as an accumulation of color samples. See Color Story in the course checklist.
+
+# Process
+
+Move across the canvas as the dots accumulate. The sketch samples random locations in the reference image, and horizontal pointer position influences the sampling radius.
+
 Click inside the sketch to interact with it. The full source is in the repository under `content/projects/project-08/sketch/`, and the original lives in the [p5.js web editor](https://editor.p5js.org/lborisso/sketches/FsRxiS03O).
+
+# Source
 
 ```javascript
 let imgFile = "assets/seurat-ref.png";

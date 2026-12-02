@@ -10,11 +10,24 @@ preview: media/project-07-preview.png
 embed: sketch/index.html
 source: sketch/sketch.js
 alt: Screenshot of the image brush p5.js sketch
-summary: Paint with color sampled from a reference image (Seurat).
+summary: Paint with a Seurat reference image as a resizable stamp.
+downloads:
+  - Sketch code (JS) | sketch/sketch.js
+  - Preview image (PNG) | media/project-07-preview.png
 ---
-Paint with color sampled from a reference image (Seurat).
+Paint with a Seurat reference image as a resizable stamp.
+
+# Brief
+
+Use an image as the material for a brush. See Color Story in the course checklist for related image work.
+
+# Process
+
+Drag across the canvas at different speeds. The reference image is used as the stamp, and the pointer movement changes the size of that stamp.
 
 Click inside the sketch to interact with it. The full source is in the repository under `content/projects/project-07/sketch/`, and the original lives in the [p5.js web editor](https://editor.p5js.org/lborisso/sketches/vuuZ-YAiD).
+
+# Source
 
 ```javascript
 let imgName = 'assets/seurat-ref.png';

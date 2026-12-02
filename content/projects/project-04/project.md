@@ -11,10 +11,23 @@ embed: sketch/index.html
 source: sketch/sketch.js
 alt: Screenshot of the particle interactions p5.js sketch
 summary: Particles that react to the pointer and to each other.
+downloads:
+  - Sketch code (JS) | sketch/sketch.js
+  - Preview image (PNG) | media/project-04-preview.png
 ---
 Particles that react to the pointer and to each other.
 
+# Brief
+
+Explore how a particle system changes when its elements respond to one another and to a gesture. See Living Motion in the course checklist.
+
+# Process
+
+Press and release to introduce a particle. The sketch computes velocity from the gesture and checks nearby particles for pairwise interactions.
+
 Click inside the sketch to interact with it. The full source is in the repository under `content/projects/project-04/sketch/`, and the original lives in the [p5.js web editor](https://editor.p5js.org/lborisso/sketches/xi5Yl99pe).
+
+# Source
 
 ```javascript
 const N_PARTICLES = 70;

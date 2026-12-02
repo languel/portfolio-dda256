@@ -11,10 +11,23 @@ embed: sketch/index.html
 source: sketch/sketch.js
 alt: Screenshot of the cutout collage p5.js sketch
 summary: Cut and arrange image fragments into a surrealist collage.
+downloads:
+  - Sketch code (JS) | sketch/sketch.js
+  - Preview image (PNG) | media/project-10-preview.png
 ---
 Cut and arrange image fragments into a surrealist collage.
 
+# Brief
+
+Recompose parts of a source image into a surreal collage. See Color Story in the course checklist for related image work.
+
+# Process
+
+The sketch loads a portrait and uses fragments of the image as drawing material. Look at how the selected regions and their placement change the composition.
+
 Click inside the sketch to interact with it. The full source is in the repository under `content/projects/project-10/sketch/`, and the original lives in the [p5.js web editor](https://editor.p5js.org/lborisso/sketches/TmQ5pR9lS).
+
+# Source
 
 ```javascript
 let imgFile = "assets/andre_breton.jpeg";

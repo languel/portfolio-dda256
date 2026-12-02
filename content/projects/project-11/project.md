@@ -11,10 +11,23 @@ embed: sketch/index.html
 source: sketch/sketch.js
 alt: Screenshot of the reveal image p5.js sketch
 summary: Draw with a brush to reveal an image hidden under a mask.
+downloads:
+  - Sketch code (JS) | sketch/sketch.js
+  - Preview image (PNG) | media/project-11-preview.png
 ---
 Draw with a brush to reveal an image hidden under a mask.
 
+# Brief
+
+Make drawing reveal a hidden image. See Color Story in the course checklist for related image work.
+
+# Process
+
+Drag across the surface. Circles build up on a separate mask, and the resulting mask determines how much of the source image is visible.
+
 Click inside the sketch to interact with it. The full source is in the repository under `content/projects/project-11/sketch/`, and the original lives in the [p5.js web editor](https://editor.p5js.org/lborisso/sketches/4H5LdT8np).
+
+# Source
 
 ```javascript
 let imgName = 'assets/Bvouniq.jpg';

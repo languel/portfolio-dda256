@@ -1,17 +1,84 @@
-# DDA256 — p5.js class examples
+# DDA256 · Creative Coding I portfolio
 
-Static portfolio of class sketches, based on [languel/portfolio-example](https://github.com/languel/portfolio-example).
-Each project lives in `content/projects/project-NN/` with a `project.md`, a `media/` thumbnail, and the runnable sketch in `sketch/`.
-Originals: [p5.js editor collection](https://editor.p5js.org/lborisso/collections/82rOA1jdy).
+A student portfolio template and gallery of Fall 2026 class demos. The examples show how a page can pair a large, playable presentation with a brief, process notes, and downloads. The example numbers are gallery positions. Use the course checklist below to organize your own work.
 
-Run locally: `python3 -m http.server 8080`. Deploys to GitHub Pages on push to `main` (Settings → Pages → Source: GitHub Actions).
+## Preview your copy
 
+Copy the repository to your own GitHub repository or download it with **Code → Download ZIP** and extract it. Run this from the extracted folder or repository root:
 
-Detail views show a static preview first. Click the central play glyph or anywhere on the preview to replace it with the interactive canvas; the hover/focus close glyph, switching projects, or leaving the detail view stops it.
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
 
-- `media:` in project front matter is the grid/rail thumbnail; `preview:` is the larger detail image (1600 × 1600 captures rendered at 2× density).
-- Sketches use the iframe viewport (`windowWidth`, `windowHeight`) for canvas size. Shared `content/sketch.css` removes scrollbars; `content/sketch-runtime.js` preserves drawn marks during resize. Sketches with extra image buffers provide their own resize handler.
+Open [the local gallery](http://127.0.0.1:8080/). Click a project, play the preview, and use the close control to return to the still. The page URL includes the project slug so you can share a specific project.
 
-Detail notes and scrollable code align with the preview. `source:` points to the runnable JavaScript, displayed in full with a hover/focus copy button. On touch devices, copy and close controls remain visible.
+## Build your portfolio
 
-Session summary and continuation notes: [October 21 handoff](docs/HANDOFF-2026-10-21.md).
+1. Inventory the assignments, final project, and reel. Find the original sketches, covers, process notes, and approved files for each. Record missing material and credits.
+2. Start with the structure of `content/projects/project-01/`. Create a folder per project with a stable slug, a `project.md`, a cover in `media/`, and a runnable entry point if you have one. Use a distinct folder for your final project. Add the new Markdown paths to `content/projects.json` in the order you want them displayed.
+3. Replace the entries in your catalog with your own work. Customize the page title, About copy, and sharing metadata in `index.html`. Replace the gallery image metadata with your own cover.
+4. Give each project a brief, process notes, and credited assets. The brief summarizes the assignment. In Process, describe the choices you made, a change after testing or critique, and anything you would revise. Note any instructor-authorized AI assistance and what it contributed.
+5. Test the gallery, each project URL, play/close, and downloads on a desktop and a narrow screen. Include your semester reel as a linked or embedded project. Open every download and check what is inside before sharing.
+
+### Project file
+
+Paths in front matter and Markdown resolve from the folder containing `project.md`.
+
+```markdown
+---
+title: Drawing Machine
+index: 02
+medium: p5.js
+year: 2026
+series: Fall 2026 DDA256
+media: media/cover.png
+preview: media/preview.png
+embed: sketch/index.html
+source: sketch/sketch.js
+alt: Describe what the project preview shows
+summary: Describe what visitors will see or do in one sentence.
+downloads:
+  - Project files (ZIP) | downloads/drawing-machine.zip
+---
+# Brief
+
+Summarize the assignment and name your approach.
+
+# Process
+
+Describe an iteration and how to try the finished sketch.
+Credit your references and assets here.
+```
+
+- `media` supplies the grid and carousel cover. The first file is the cover. Further entries appear as additional media.
+- `preview` is the larger still shown in the presentation frame. It defaults to the cover. Omit `embed` for a still or a supported video/PDF presentation.
+- `source` points to the full JavaScript for the copyable code panel. Edit the actual sketch file. Course sketches that use `windowWidth` and `windowHeight` fit the player frame. Keep the shared `content/sketch.css` and `content/sketch-runtime.js` if your sketch imports them.
+- `downloads` lists files as `Label | relative/path`. Put any ZIP you want to offer into the project folder and link it here. Include the entry HTML, code, required assets, and any shared files needed to run it. Preserve their relative paths. A hosted file can also be listed by URL. Omit the field when there is nothing to share.
+
+## Fall 2026 assignment checklist
+
+Based on the DDA256-01 syllabus, assignment table and course calendar. Check your section’s current instructions for requirements and due dates.
+
+| Assignment | Syllabus focus |
+| --- | --- |
+| 1. Self Portrait | Build a self portrait with basic shapes, lines, and color. |
+| 2. Drawing Machine | Build a custom drawing tool with operators, loops, and variables. |
+| 3. If, Then… | Use the course prompt for details. The calendar introduces conditions, input events, and range mapping. |
+| 4. Color Story | Tell a story with pixels, arrays, and media. |
+| 5. Q&A | Make an interactive text piece. |
+| 6. Iterative Pattern | Use transformations and the push/pop matrix to build a patterned composition. |
+| 7. Custom Creature | Define a creature class with constructor parameters for its attributes. |
+| 8. Parametric Creature(s) | Use arrays to produce variations of the creature from Assignment 7. |
+| 9. Living Motion | Create moving objects with a lifespan using a class. |
+| 10. Data Portrait | Use a dataset and DOM features to present a portrait. |
+| 11. Virtual World | Build an experiential world with WebGL and sound. |
+| Final Project | Combine multiple techniques from the semester in a freeform project. |
+| Semester reel | Create a video reel of the assignments and final project. |
+
+Original demos are in the [p5.js editor collection](https://editor.p5js.org/lborisso/collections/82rOA1jdy). The template adapts the brief, process, download, and authoring structure of [portfolio-cpai](https://github.com/languel/portfolio-cpai).
+
+## Use an agent or publish
+
+Give a coding agent [AGENTS.md](AGENTS.md), your current course checklist, and the locations of your original files and approved review frames. Ask it to report anything missing and preview the finished portfolio.
+
+For GitHub Pages, choose **Settings → Pages → Build and deployment → GitHub Actions** in your own repository. The included workflow publishes the site on pushes to `main` after Pages is enabled. Open the deployed site and test a direct project URL, the sketch player, and a download under the repository URL.

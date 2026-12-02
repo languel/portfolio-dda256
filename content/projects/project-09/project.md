@@ -11,10 +11,23 @@ embed: sketch/index.html
 source: sketch/sketch.js
 alt: Screenshot of the image repaint grid p5.js sketch
 summary: A grid of shapes repaints the reference image cell by cell.
+downloads:
+  - Sketch code (JS) | sketch/sketch.js
+  - Preview image (PNG) | media/project-09-preview.png
 ---
 A grid of shapes repaints the reference image cell by cell.
 
+# Brief
+
+Rebuild an image on a regular grid of shapes. See Color Story in the course checklist.
+
+# Process
+
+Compare the reference with the repainted grid. Each cell uses a sample from the reference, so fine detail gives way to a repeated drawing unit.
+
 Click inside the sketch to interact with it. The full source is in the repository under `content/projects/project-09/sketch/`, and the original lives in the [p5.js web editor](https://editor.p5js.org/lborisso/sketches/BuAEGzv0F).
+
+# Source
 
 ```javascript
 // let imgURL = 'https://www.worldhistory.org/uploads/images/15597.png';
