@@ -1,6 +1,6 @@
 # DDA256 · Creative Coding I portfolio
 
-A student portfolio template and gallery of Fall 2026 class demos. The examples show how a page can pair a large, playable presentation with a brief, process notes, and downloads. The example numbers are gallery positions. Use the course checklist below to organize your own work.
+A student portfolio template for Fall 2026 with a playable example for each of the 11 assignments and the final project. The main gallery follows the syllabus. The **Class demos** disclosure opens the original 14 reference sketches. The assignment examples adapt instructor studies where they fit and include the source credits on each page.
 
 ## Preview your copy
 
@@ -15,7 +15,7 @@ Open [the local gallery](http://127.0.0.1:8080/). Click a project, play the prev
 ## Build your portfolio
 
 1. Inventory the assignments, final project, and reel. Find the original sketches, covers, process notes, and approved files for each. Record missing material and credits.
-2. Start with the structure of `content/projects/project-01/`. Create a folder per project with a stable slug, a `project.md`, a cover in `media/`, and a runnable entry point if you have one. Use a distinct folder for your final project. Add the new Markdown paths to `content/projects.json` in the order you want them displayed.
+2. Start with the structure of `content/assignments/self-portrait/`. Create a folder per project with a stable slug, a `project.md`, a cover, and a runnable entry point if you have one. Use a distinct folder for your final project. List your Markdown files in `content/projects.json` in syllabus order. Entries with `"group": "demo"` appear inside the Class demos disclosure; drop those entries when you publish your own portfolio if you prefer.
 3. Replace the entries in your catalog with your own work. Customize the page title, About copy, and sharing metadata in `index.html`. Replace the gallery image metadata with your own cover.
 4. Give each project a brief, process notes, and credited assets. The brief summarizes the assignment. In Process, describe the choices you made, a change after testing or critique, and anything you would revise. Note any instructor-authorized AI assistance and what it contributed.
 5. Test the gallery, each project URL, play/close, and downloads on a desktop and a narrow screen. Include your semester reel as a linked or embedded project. Open every download and check what is inside before sharing.
@@ -27,6 +27,7 @@ Paths in front matter and Markdown resolve from the folder containing `project.m
 ```markdown
 ---
 title: Drawing Machine
+label: Assignment 02
 index: 02
 medium: p5.js
 year: 2026

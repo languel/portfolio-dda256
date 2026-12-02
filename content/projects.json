@@ -1,60 +1,122 @@
 {
   "projects": [
     {
+      "slug": "self-portrait",
+      "markdown": "assignments/self-portrait/project.md"
+    },
+    {
+      "slug": "drawing-machine",
+      "markdown": "assignments/drawing-machine/project.md"
+    },
+    {
+      "slug": "if-then",
+      "markdown": "assignments/if-then/project.md"
+    },
+    {
+      "slug": "color-story",
+      "markdown": "assignments/color-story/project.md"
+    },
+    {
+      "slug": "qa",
+      "markdown": "assignments/qa/project.md"
+    },
+    {
+      "slug": "iterative-pattern",
+      "markdown": "assignments/iterative-pattern/project.md"
+    },
+    {
+      "slug": "custom-creature",
+      "markdown": "assignments/custom-creature/project.md"
+    },
+    {
+      "slug": "parametric-creatures",
+      "markdown": "assignments/parametric-creatures/project.md"
+    },
+    {
+      "slug": "living-motion",
+      "markdown": "assignments/living-motion/project.md"
+    },
+    {
+      "slug": "data-portrait",
+      "markdown": "assignments/data-portrait/project.md"
+    },
+    {
+      "slug": "virtual-world",
+      "markdown": "assignments/virtual-world/project.md"
+    },
+    {
+      "slug": "final",
+      "markdown": "assignments/final/project.md"
+    },
+    {
       "slug": "project-01",
-      "markdown": "projects/project-01/project.md"
+      "markdown": "projects/project-01/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-02",
-      "markdown": "projects/project-02/project.md"
+      "markdown": "projects/project-02/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-03",
-      "markdown": "projects/project-03/project.md"
+      "markdown": "projects/project-03/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-04",
-      "markdown": "projects/project-04/project.md"
+      "markdown": "projects/project-04/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-05",
-      "markdown": "projects/project-05/project.md"
+      "markdown": "projects/project-05/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-06",
-      "markdown": "projects/project-06/project.md"
+      "markdown": "projects/project-06/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-07",
-      "markdown": "projects/project-07/project.md"
+      "markdown": "projects/project-07/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-08",
-      "markdown": "projects/project-08/project.md"
+      "markdown": "projects/project-08/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-09",
-      "markdown": "projects/project-09/project.md"
+      "markdown": "projects/project-09/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-10",
-      "markdown": "projects/project-10/project.md"
+      "markdown": "projects/project-10/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-11",
-      "markdown": "projects/project-11/project.md"
+      "markdown": "projects/project-11/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-12",
-      "markdown": "projects/project-12/project.md"
+      "markdown": "projects/project-12/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-13",
-      "markdown": "projects/project-13/project.md"
+      "markdown": "projects/project-13/project.md",
+      "group": "demo"
     },
     {
       "slug": "project-14",
-      "markdown": "projects/project-14/project.md"
+      "markdown": "projects/project-14/project.md",
+      "group": "demo"
     }
   ]
 }

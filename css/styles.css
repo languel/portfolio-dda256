@@ -280,6 +280,23 @@ main {
   padding: clamp(1rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem);
 }
 
+#work-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.class-demos {
+  margin-top: 2rem;
+}
+
+.class-demos summary {
+  margin-bottom: 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -388,6 +405,21 @@ main {
   gap: 0.45rem;
   margin-top: 1rem;
   color: var(--text);
+}
+
+/* Assignment names stay visible so students can find the course sequence. */
+.project-grid-card--assignment .project-grid-card__overlay {
+  position: static;
+  min-height: 4.5rem;
+  justify-content: flex-start;
+  gap: 0.3rem;
+  padding: 0.7rem;
+  opacity: 1;
+  background: var(--surface);
+}
+
+.project-grid-card--assignment .project-grid-card__action {
+  display: none;
 }
 
 .project-grid-card__action svg {

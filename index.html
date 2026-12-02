@@ -14,7 +14,7 @@
       content="Interactive creative coding examples and a portfolio template for DDA256."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="content/projects/project-01/media/project-01.png" />
+    <meta property="og:image" content="content/assignments/self-portrait/cover.png" />
     <title>DDA256 — Creative Coding Portfolio</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/styles.css" />
@@ -57,8 +57,13 @@
     </header>
 
     <main id="top" data-view="grid">
-      <section id="work" class="portfolio-grid-view" aria-label="Selected work">
+      <section id="work" class="portfolio-grid-view" aria-labelledby="work-title">
+        <h1 id="work-title">DDA256 · Creative Coding I</h1>
         <div class="project-grid" data-project-grid></div>
+        <details id="class-demos" class="class-demos" hidden>
+          <summary>Class demos</summary>
+          <div class="project-grid" data-demo-grid></div>
+        </details>
       </section>
 
       <section id="project-detail" class="portfolio-stage" aria-label="Project detail" hidden>
@@ -125,7 +130,7 @@
           <p class="about-page__index">About</p>
           <h1 id="about-title" tabindex="-1">Creative Coding I · DDA256</h1>
           <p>
-            Explore class demos in drawing, particles, image sampling, collage, text, video, and 3D. Open any project and press play to try it.
+            The gallery follows the Fall 2026 syllabus, from Self Portrait to the final project. Open a piece and press play to try the worked example. The class demos are available below the assignment gallery.
           </p>
           <p>
             Original p5.js sketches are in the <a href="https://editor.p5js.org/lborisso/collections/82rOA1jdy">p5.js editor collection</a>.

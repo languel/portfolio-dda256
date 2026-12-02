@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Portrait</title>
+  <style>
+    html, body { margin: 0; overflow: hidden; background: #222; }
+    canvas { display: block; touch-action: none; }
+    .controls { position: absolute; z-index: 1; bottom: 1rem; left: 1rem; right: 1rem; color: #fff5de; font: 1rem system-ui; }
+    .controls label, .controls output { display: block; margin: 0.35rem 0; }
+    .controls div { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    input, button, select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid #bfae97; border-radius: 3px; background: #fff5de; color: #222; }
+    input { max-width: 70%; box-sizing: border-box; }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
+  <script defer src="sketch.js"></script>
+</head>
+<body>
+  <div class="controls"><label for="day">Drawing time by day</label><div><select id="day"></select><output id="minutes" aria-live="polite"></output></div></div>
+</body>
+</html>

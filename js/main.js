@@ -2,6 +2,8 @@
   const main = document.querySelector("main");
   const gridSection = document.querySelector(".portfolio-grid-view");
   const grid = document.querySelector("[data-project-grid]");
+  const demoSection = document.querySelector("#class-demos");
+  const demoGrid = document.querySelector("[data-demo-grid]");
   const detailSection = document.querySelector("#project-detail");
   const aboutSection = document.querySelector("#about");
   const thumbnailViewport = document.querySelector(".thumbnail-viewport");
@@ -28,6 +30,8 @@
     !main ||
     !gridSection ||
     !grid ||
+    !demoSection ||
+    !demoGrid ||
     !detailSection ||
     !aboutSection ||
     !thumbnailViewport ||
@@ -181,6 +185,8 @@
       ...fields,
       body,
       slug: entry.slug,
+      demo: entry.group === "demo",
+      label: fields.label || "",
       index: fields.index || entry.index || entry.slug?.match(/\d+$/)?.[0] || "",
       title: fields.title || entry.slug,
       meta: fields.meta || "",
@@ -516,7 +522,7 @@
 
     featureMedia.classList.add("is-changing");
     renderPreview(project);
-    featureIndex.textContent = `Project ${project.index}`;
+    featureIndex.textContent = project.label || `Project ${project.index}`;
     featureTitle.textContent = project.title;
     featureMeta.textContent = project.meta;
     featureDescription.textContent = project.summary;
@@ -582,6 +588,7 @@
   const createGridCard = (project, index) => {
     const card = document.createElement("article");
     card.className = "project-grid-card";
+    if (project.label) card.classList.add("project-grid-card--assignment");
 
     const button = document.createElement("button");
     button.className = "project-grid-card__trigger";
@@ -602,7 +609,7 @@
 
     const meta = document.createElement("span");
     meta.className = "project-grid-card__meta";
-    meta.textContent = project.meta;
+    meta.textContent = project.label || project.meta;
 
     const action = document.createElement("span");
     action.className = "project-grid-card__action";
@@ -679,7 +686,11 @@
 
     thumbnails = projects.map(createThumbnail);
     thumbnailTrack.append(...thumbnails);
-    grid.append(...projects.map(createGridCard));
+    projects.forEach((project, index) => {
+      const target = project.demo ? demoGrid : grid;
+      target.append(createGridCard(project, index));
+    });
+    demoSection.hidden = !demoGrid.childElementCount;
     renderProject(0, { center: false });
 
     showLocation();
